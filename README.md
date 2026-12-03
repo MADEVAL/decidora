@@ -6,7 +6,8 @@
 Calibrated decisions without text generation.</p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
+  <a href="LICENSE"><img alt="Inference license" src="https://img.shields.io/badge/inference%20code-Apache--2.0-blue"></a>
+  <a href="https://decidora.globus.studio/"><img alt="Website" src="https://img.shields.io/badge/website-decidora.globus.studio-2F5EE2"></a>
   <img alt="Parameters" src="https://img.shields.io/badge/parameters-14%20239%20236-informational">
   <img alt="Bundle" src="https://img.shields.io/badge/int8-14.6%20MB-informational">
   <a href="demo/README.md"><img alt="Demo" src="https://img.shields.io/badge/demo-PHP%20%C2%B7%20no%20weights-success"></a>
@@ -19,6 +20,10 @@ No chat, no sampling, no generated prose.
 
 It is not a general assistant and not an LLM replacement. It is a router, a
 classifier and an extractor with a 14 MB runtime and one forward pass.
+
+Decidora is the model behind [BotBlocker Security](https://wordpress.org/plugins/botblocker-security/),
+a WordPress security plugin. Product site: [botblocker.top](https://botblocker.top/).
+Project site: [decidora.globus.studio](https://decidora.globus.studio/).
 
 ```python
 pipe.answer("Meet at 6pm in the lobby", [
@@ -52,6 +57,8 @@ block mask, so answers do not depend on question order.
 - **Five runtimes.** Python, NumPy, PHP, JavaScript and Rust read the same
   bundle. Conformance is 1e-6, not "close enough".
 - **One format.** A bundle is `meta.json`, `model.bin`, `tokenizer.json`.
+- **In production.** The same model and Guard power BotBlocker Security, a
+  WordPress plugin that filters bots and spam before WordPress loads.
 
 ## Demo
 
@@ -72,6 +79,23 @@ sh demo/run.sh
 
 Put a bundle in `demo/models/` to unlock arbitrary text. Details:
 [`demo/README.md`](demo/README.md).
+
+## Code and weights
+
+Two licenses, on purpose:
+
+| part | license |
+|---|---|
+| inference code, ports, demo, tests | Apache-2.0 |
+| model weights | commercial, proprietary |
+
+The weights are the author's work and are trained on a proprietary corpus from
+BotBlocker Security. They are not distributed in this repository, and they are
+not open source. The free license covers the inference code: you can read it,
+run it, embed it and ship it under Apache-2.0.
+
+To buy a weights license or request an evaluation bundle, write to
+`sales@globus.studio`. See [`docs/WEIGHTS.md`](docs/WEIGHTS.md).
 
 ## Quickstart
 
@@ -224,12 +248,21 @@ docs/              spec, formats, results, engines, weights, demo
 
 ## License
 
-Code is Apache-2.0, see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+Inference code, ports, demo and tests are Apache-2.0, see [`LICENSE`](LICENSE)
+and [`NOTICE`](NOTICE).
 
-No weights are distributed in this repository. The stage18 research build was
-trained on corpora with GPL, CC BY-NC and unspecified licenses. Commercial
-redistribution requires a legal audit or retraining on clean data. See
-[`docs/WEIGHTS.md`](docs/WEIGHTS.md).
+The model weights are commercial, proprietary work by Yevhen Leonidov. They are
+not in this repository and are not covered by Apache-2.0. The weights were
+trained on a proprietary corpus from BotBlocker Security. To buy a license or
+request an evaluation bundle, write to `sales@globus.studio`.
+
+Project site: [decidora.globus.studio](https://decidora.globus.studio/).
+Product: [BotBlocker Security](https://wordpress.org/plugins/botblocker-security/)
+on WordPress.org, [botblocker.top](https://botblocker.top/).
+
+## Author
+
+Yevhen Leonidov, [GLOBUS.studio](https://globus.studio).
 
 ## Docs
 

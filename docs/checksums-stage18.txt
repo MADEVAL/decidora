@@ -1,4 +1,4 @@
-# SHA256 for the stage18 research build. Weights are not in this repository.
+# SHA256 for the stage18 build. Weights are not in this repository.
 # Paths are only used for the basename.
 6a58f66267eb98d6081535e4ab05df2de74ad60a27a972bfc2ae14253885e1df  int8/model.bin
 49e4c23bf57e644023613060847b9b4c46b9e158f71f178f959077272f664bb7  int8/meta.json

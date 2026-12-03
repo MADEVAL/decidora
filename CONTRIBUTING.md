@@ -20,7 +20,7 @@ The suite is fast and needs no network, datasets or weights.
 
 What does not:
 
-- `model.bin`, `model.pt`, checkpoints, training corpora;
+- `model.bin`, `model.pt`, checkpoints, training data;
 - downloads at test time;
 - changes to the bundle format without a version bump;
 - forward math changed in one port without conformance.
@@ -62,4 +62,5 @@ The precomputed JSON files are part of the repository.
 ## License
 
 By contributing you agree that your code is licensed under Apache-2.0. Do not
-add weights or data whose license forbids redistribution.
+add model weights or training data: the weights are commercial and the corpus is
+proprietary.

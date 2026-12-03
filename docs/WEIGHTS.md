@@ -3,13 +3,42 @@
 This repository contains code, ports, demos, tests and a precomputed cache. It
 contains **no model weights**.
 
-There are two reasons:
+## Two licenses
 
-1. The stage18 research build was trained on corpora under GPL, CC BY-NC, CC BY
-   4.0, CC BY-SA 4.0, Apache-2.0, MIT, research-only and unspecified licenses.
-   Publishing the weights as an unrestricted download would misstate the rights.
-2. Git is a poor transport for binary checkpoints. A bundle belongs in a
-   release artifact, a CDN or an access-controlled storage bucket.
+| part | license | what you may do |
+|---|---|---|
+| inference code, ports, demo, tests | Apache-2.0 | read, run, modify, embed, redistribute |
+| model weights | commercial, proprietary | use only with a purchased or written license |
+
+The free license covers inference. The weights are a separate commercial
+product and are the author's work.
+
+## Why weights are not in the repository
+
+The weights are proprietary. They were trained on a proprietary corpus from
+BotBlocker Security and are sold as a product. Publishing them under an open
+license would give away the commercial asset.
+
+Decidora is not a hobby checkpoint with a permissive model license. It is the
+model behind a shipping security product.
+
+## Product links
+
+- Project site: [decidora.globus.studio](https://decidora.globus.studio/)
+- Product: [BotBlocker Security](https://botblocker.top/)
+- WordPress plugin: [wordpress.org/plugins/botblocker-security](https://wordpress.org/plugins/botblocker-security/)
+
+## Buy or request an evaluation
+
+Write to `sales@globus.studio` with:
+
+- who you are and the product or service;
+- expected volume and deployment model (server, embedded, browser);
+- whether you need int8, q4, fp32, Guard or a custom head;
+- whether you need a redistribution license or only an internal deployment.
+
+Evaluation bundles are issued under a written agreement. Do not mirror,
+repackage or redistribute the files.
 
 ## What is a bundle
 
@@ -35,18 +64,6 @@ decidora-13.8m-stage18/
 The demo expects the int8 and Guard bundles in `demo/models/` and reads them
 outside the web root. Any other location works through `DECIDORA_BUNDLE` and
 `DECIDORA_GUARD`.
-
-## Access
-
-The research build is available on request for evaluation and non-commercial
-research. Write to `sales@globus.studio` with:
-
-- who you are and what you want to evaluate;
-- commercial or non-commercial use;
-- whether you need int8, q4, fp32, Guard or the training recipe.
-
-Do not mirror, repackage or redistribute the files. The license status of the
-training data does not become clearer after the first copy.
 
 ## Verify
 
@@ -90,4 +107,5 @@ Everything in the repository still runs:
   `precomputed_guard.json`;
 - the JS, PHP and Rust ports load the toy bundle for conformance checks.
 
-The toy bundle is not the model. Its answers are meaningless.
+The toy bundle is not the model. Its answers are meaningless, and it is not a
+substitute for a commercial license.

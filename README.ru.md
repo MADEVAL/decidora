@@ -15,6 +15,10 @@ Decidora - маленькая дискриминативная модель дл
 Это не замена LLM. Это роутер, классификатор и экстрактор с 14 MB рантаймом и
 одним forward pass.
 
+Decidora - модель продукта [BotBlocker Security](https://wordpress.org/plugins/botblocker-security/),
+WordPress-плагина безопасности. Сайт продукта: [botblocker.top](https://botblocker.top/).
+Сайт проекта: [decidora.globus.studio](https://decidora.globus.studio/).
+
 ## Четыре типа ответа
 
 | тип | вход | выход |
@@ -36,6 +40,8 @@ Decidora - маленькая дискриминативная модель дл
   оценить.
 - **Пять движков.** Python, NumPy, PHP, JavaScript и Rust читают один bundle.
   Расхождение 1e-6.
+- **В продакшене.** Эта же модель и Guard работают в BotBlocker Security и
+  фильтруют ботов и спам до загрузки WordPress.
 
 ## Демо
 
@@ -56,6 +62,23 @@ sh demo/run.sh
 
 Положите bundle в `demo/models/`, чтобы включить произвольный текст. Детали:
 [`demo/README.md`](demo/README.md).
+
+## Код и веса
+
+Две лицензии, намеренно:
+
+| часть | лицензия |
+|---|---|
+| код инференса, порты, демо, тесты | Apache-2.0 |
+| веса модели | коммерческая, проприетарная |
+
+Веса - результат труда автора, обучены на проприетарном корпусе BotBlocker
+Security. В репозитории их нет, и они не open source. Бесплатная лицензия
+покрывает код инференса: его можно читать, запускать, встраивать и поставлять
+по Apache-2.0.
+
+Купить лицензию на веса или запросить bundle для оценки: `sales@globus.studio`.
+См. [`docs/WEIGHTS.md`](docs/WEIGHTS.md).
 
 ## Быстрый старт
 
@@ -121,10 +144,22 @@ Stage18, int8. Пороги подобраны только на dev.
   архивного joint stage17b.
 - Порог SMS 0.7847 нельзя переносить на email.
 - Не использовать как единственный фильтр безопасности.
-- Веса - research build, часть корпусов GPL / CC BY-NC / unknown. Коммерческое
-  распространение требует аудита или переобучения на чистых данных.
+- Веса - коммерческий проприетарный продукт, обученный на проприетарном
+  корпусе BotBlocker Security. В репозитории их нет.
 
 ## Лицензия
 
-Код - Apache-2.0, см. [`LICENSE`](LICENSE) и [`NOTICE`](NOTICE). Веса в
-репозитории не распространяются. См. [`docs/WEIGHTS.md`](docs/WEIGHTS.md).
+Код инференса, порты, демо и тесты - Apache-2.0, см. [`LICENSE`](LICENSE) и
+[`NOTICE`](NOTICE).
+
+Веса модели - коммерческая проприетарная работа Yevhen Leonidov. Они не входят в
+репозиторий и не покрываются Apache-2.0. Купить лицензию или запросить bundle
+для оценки: `sales@globus.studio`.
+
+Сайт проекта: [decidora.globus.studio](https://decidora.globus.studio/).
+Продукт: [BotBlocker Security](https://wordpress.org/plugins/botblocker-security/)
+на WordPress.org, [botblocker.top](https://botblocker.top/).
+
+## Автор
+
+Yevhen Leonidov, [GLOBUS.studio](https://globus.studio).

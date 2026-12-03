@@ -1,7 +1,7 @@
 # Decidora 14.2M stage18 model card
 
-Model version 0.8.0. Date: 2026-11-24. Code license: Apache-2.0.
-Weights: research build, not distributed in this repository.
+Model version 0.8.0. Date: 2026-11-24. Inference code license: Apache-2.0.
+Weights: commercial, proprietary. Not distributed in this repository.
 
 ## What it is
 
@@ -33,6 +33,8 @@ Multi-span questions are batched into one encoder pass. Stage17b is archived.
 | tokenizer | WordPiece, 30 531 |
 
 ## Training
+
+Training data is a proprietary corpus from BotBlocker Security.
 
 - base: stage17b;
 - rebuilt transactional split, test n=483 (458 synthetic, 25 real);
@@ -79,7 +81,7 @@ filter. English only for the four heads.
 - open-ended generation, summarization, dialogue;
 - non-English `choice`/`score`/`span`;
 - safety-critical decisions without a second check;
-- commercial redistribution of the weights without a license audit.
+- commercial redistribution of the weights without a commercial license.
 
 ## Limitations
 
@@ -89,8 +91,16 @@ filter. English only for the four heads.
 - SMS TPR below stage16b; the threshold is domain-specific.
 - Transactional real test n=25; the synthetic part is optimistic.
 - State is 384 tokens; longer text is truncated.
-- Part of the training corpora is GPL, CC BY-NC or unspecified.
 
-## Weights
+## Commercial weights
 
-Not in this repository. See `docs/WEIGHTS.md`.
+The weights are proprietary commercial work by Yevhen Leonidov, trained on a
+proprietary corpus from BotBlocker Security. They are not covered by the
+Apache-2.0 inference license. To buy a license or request an evaluation bundle,
+write to `sales@globus.studio`.
+
+- Project: [decidora.globus.studio](https://decidora.globus.studio/)
+- Product: [botblocker.top](https://botblocker.top/)
+- Plugin: [BotBlocker Security](https://wordpress.org/plugins/botblocker-security/)
+
+See `docs/WEIGHTS.md` for checksums and layout.

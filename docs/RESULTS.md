@@ -115,7 +115,6 @@ Hardware and PHP workloads: `docs/BENCHMARKS.md`.
 
 - thresholds, temperatures and early stopping are fitted on dev;
 - test is reported once;
-- corpus licenses and sources are described in `docs/WEIGHTS.md` and the model
-  card;
-- training data and checkpoints are not in this repository;
+- training data is a proprietary corpus from BotBlocker Security and is not in
+  this repository;
 - CI runs tests and toy conformance, not the research slices.

@@ -15,10 +15,10 @@ Model initialization:
 - google/electra-small-discriminator, Apache-2.0.
 
 Model weights:
-No model weights are distributed in this repository. The stage18 research
-build was trained on corpora under GPL, CC BY-NC, CC BY 4.0, CC BY-SA 4.0,
-Apache-2.0, MIT, research-only and unspecified licenses. Access is described in
-docs/WEIGHTS.md. Redistribution of weights requires a license audit or
-retraining on cleared data.
+No model weights are distributed in this repository. The weights are
+commercial, proprietary work by Yevhen Leonidov, trained on a proprietary corpus
+from BotBlocker Security. The Apache-2.0 license in this repository covers the
+inference code, ports, demo and tests only. Licensing and purchase:
+sales@globus.studio. See docs/WEIGHTS.md.
 
 This NOTICE is informational, not legal advice.

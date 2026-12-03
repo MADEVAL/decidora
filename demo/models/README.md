@@ -34,5 +34,5 @@ Guard uses `models/decidora-13.8m-stage18/guard` or `models/guard`.
 The bundle must stay outside `public/`. If it is inside the web root,
 `api/health.php` reports `"exposed":true` and `api/answer.php` refuses to run.
 
-See `docs/WEIGHTS.md` for checksums and how to obtain the stage18 research
+See `docs/WEIGHTS.md` for checksums and how to obtain the stage18 commercial
 build.

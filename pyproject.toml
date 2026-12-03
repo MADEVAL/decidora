@@ -7,11 +7,18 @@ name = "decidora"
 version = "0.8.0"
 description = "Typed decision model: one encoder pass, calibrated answers without generation."
 requires-python = ">=3.10"
+authors = [{ name = "Yevhen Leonidov", email = "sales@globus.studio" }]
 dependencies = [
   "torch>=2.2",
   "numpy>=1.24",
   "tokenizers>=0.15",
 ]
+
+[project.urls]
+Homepage = "https://decidora.globus.studio/"
+Product = "https://botblocker.top/"
+Plugin = "https://wordpress.org/plugins/botblocker-security/"
+Source = "https://github.com/MADEVAL/decidora"
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

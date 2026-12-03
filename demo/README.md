@@ -1,12 +1,17 @@
 # Decidora demo
 
-Server-side demo for the stage18 research build. The browser never receives
+Server-side demo for the stage18 build. The browser never receives
 weights: `app.js` calls `api/answer.php`, the PHP port reads a bundle from disk
 and returns typed answers.
 
 The repository ships **no weights**. It ships a precomputed answer cache, so the
 built-in samples work on a clean checkout. Add a bundle to `models/` to enable
 arbitrary text.
+
+The inference code is Apache-2.0. The weights are a commercial product by
+Yevhen Leonidov, trained on a proprietary corpus from BotBlocker Security.
+Licensing: `sales@globus.studio`. Project: https://decidora.globus.studio/.
+Product: https://botblocker.top/.
 
 Authors: [GLOBUS.studio](https://globus.studio), [Leonidov Yevhen](https://leonidov.dev).
 
