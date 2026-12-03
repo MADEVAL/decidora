@@ -82,7 +82,8 @@ Security. В репозитории их нет, и они не open source. Б�
 по Apache-2.0.
 
 Купить лицензию на веса или запросить bundle для оценки: `sales@globus.studio`.
-См. [`docs/WEIGHTS.md`](docs/WEIGHTS.md).
+См. [`docs/WEIGHTS.md`](docs/WEIGHTS.md) и
+[матрицу лицензий](docs/LICENSE-WEIGHTS.md).
 
 ## Быстрый старт
 
@@ -137,7 +138,8 @@ Stage18, int8. Пороги подобраны только на dev.
 | Guard long payload v2 | AUROC 0.9983, TPR 0.967, FPR 0.012 |
 
 Полные таблицы: [`docs/RESULTS.md`](docs/RESULTS.md) и
-[`MODEL_CARD.md`](MODEL_CARD.md).
+[`MODEL_CARD.md`](MODEL_CARD.md). Оценки для других CPU, включая серверные:
+[`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
 
 ## Ограничения
 
@@ -158,7 +160,8 @@ Stage18, int8. Пороги подобраны только на dev.
 
 Веса модели - коммерческая проприетарная работа Yevhen Leonidov. Они не входят в
 репозиторий и не покрываются Apache-2.0. Купить лицензию или запросить bundle
-для оценки: `sales@globus.studio`.
+для оценки: `sales@globus.studio`. Условия для internal, hosted и
+redistribution - в [матрице лицензий](docs/LICENSE-WEIGHTS.md).
 
 Сайт проекта: [decidora.globus.studio](https://decidora.globus.studio/).
 Продукт: [BotBlocker Security](https://wordpress.org/plugins/botblocker-security/)

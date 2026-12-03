@@ -13,7 +13,8 @@ arbitrary text.
 
 The inference code is Apache-2.0. The weights are a commercial product by
 Yevhen Leonidov, trained on a proprietary corpus from BotBlocker Security.
-Licensing: `sales@globus.studio`. Project: https://decidora.globus.studio/.
+Licensing: `sales@globus.studio`. License matrix: `docs/LICENSE-WEIGHTS.md`.
+Project: https://decidora.globus.studio/.
 Product: https://botblocker.top/.
 
 Authors: [GLOBUS.studio](https://globus.studio), [Yevhen Leonidov](https://leonidov.dev).

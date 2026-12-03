@@ -100,7 +100,8 @@ not open source. The free license covers the inference code: you can read it,
 run it, embed it and ship it under Apache-2.0.
 
 To buy a weights license or request an evaluation bundle, write to
-`sales@globus.studio`. See [`docs/WEIGHTS.md`](docs/WEIGHTS.md).
+`sales@globus.studio`. See [`docs/WEIGHTS.md`](docs/WEIGHTS.md) and the
+[license matrix](docs/LICENSE-WEIGHTS.md).
 
 ## Quickstart
 
@@ -188,7 +189,8 @@ Stage18, int8. Thresholds are fitted on dev only.
 | Guard native Turkish SMS, n=973 | AUROC 0.9974 |
 
 Full tables and caveats: [`docs/RESULTS.md`](docs/RESULTS.md) and
-[`MODEL_CARD.md`](MODEL_CARD.md).
+[`MODEL_CARD.md`](MODEL_CARD.md). CPU scaling estimates, including server CPUs:
+[`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
 
 ## How it works
 
@@ -259,7 +261,9 @@ and [`NOTICE`](NOTICE).
 The model weights are commercial, proprietary work by Yevhen Leonidov. They are
 not in this repository and are not covered by Apache-2.0. The weights were
 trained on a proprietary corpus from BotBlocker Security. To buy a license or
-request an evaluation bundle, write to `sales@globus.studio`.
+request an evaluation bundle, write to `sales@globus.studio`. The
+[license matrix](docs/LICENSE-WEIGHTS.md) covers internal, hosted and
+redistribution use.
 
 Project site: [decidora.globus.studio](https://decidora.globus.studio/).
 Product: [BotBlocker Security](https://wordpress.org/plugins/botblocker-security/)
@@ -282,3 +286,4 @@ Yevhen Leonidov, [GLOBUS.studio](https://globus.studio).
 | [`docs/GUARD.md`](docs/GUARD.md) | 22 languages, per-language metrics |
 | [`docs/DEMO.md`](docs/DEMO.md) | precomputed mode, deployment |
 | [`docs/WEIGHTS.md`](docs/WEIGHTS.md) | access, checksums, layout |
+| [`docs/LICENSE-WEIGHTS.md`](docs/LICENSE-WEIGHTS.md) | evaluation, internal, hosted, redistribution terms |

@@ -97,7 +97,8 @@ filter. English only for the four heads.
 The weights are proprietary commercial work by Yevhen Leonidov, trained on a
 proprietary corpus from BotBlocker Security. They are not covered by the
 Apache-2.0 inference license. To buy a license or request an evaluation bundle,
-write to `sales@globus.studio`.
+write to `sales@globus.studio`. See `docs/LICENSE-WEIGHTS.md` for evaluation,
+internal, hosted and redistribution terms.
 
 - Project: [decidora.globus.studio](https://decidora.globus.studio/)
 - Product: [botblocker.top](https://botblocker.top/)

@@ -13,6 +13,10 @@ contains **no model weights**.
 The free license covers inference. The weights are a separate commercial
 product and are the author's work.
 
+License matrix: evaluation, internal production, hosted / SaaS, embedded /
+redistribution, updates, support and term are in
+[`LICENSE-WEIGHTS.md`](LICENSE-WEIGHTS.md).
+
 ## Why weights are not in the repository
 
 The weights are proprietary. They were trained on a proprietary corpus from

@@ -47,6 +47,49 @@ php ports/php/bench.php models/decidora-13.8m-stage18/int8
 These are single-request numbers. They are useful for edge deployment, not for
 throughput planning. Batch your own workload.
 
+## Other CPUs, estimate
+
+The only measured Decidora host in this repository is the Ryzen 5 7500F above.
+Other rows are estimates, not Decidora benchmarks. They scale the measured
+5.4 ms PHP + C kernel `noul` p50 by PassMark single-thread rating:
+
+```text
+est_ms = 5.4 * 3822 / passmark_single
+core_hours_per_1M = est_ms / 3.6
+cost_per_1M = core_hours_per_1M * core_hour_price
+```
+
+PassMark single-thread ratings, 3 December 2026:
+[desktop](https://www.cpubenchmark.net/singleThread.html),
+[server](https://cpubenchmark.net/single-thread/server).
+
+| CPU | PassMark ST | vs 7500F | est. p50 | core-hours / 1M | cost / 1M at $0.05/core-hour |
+|---|---:|---:|---:|---:|---:|
+| AMD Ryzen 5 7500F (measured) | 3 822 | 1.00x | 5.4 ms | 1.50 | $0.075 |
+| AMD Ryzen 5 7600X | 4 127 | 1.08x | 5.0 ms | 1.39 | $0.069 |
+| AMD Ryzen 7 7700X | 4 174 | 1.09x | 4.9 ms | 1.37 | $0.069 |
+| AMD Ryzen 9 7950X | 4 250 | 1.11x | 4.9 ms | 1.35 | $0.067 |
+| Intel Core i5-14600K | 4 262 | 1.12x | 4.8 ms | 1.35 | $0.067 |
+| Intel Xeon 6349P | 4 528 | 1.18x | 4.6 ms | 1.27 | $0.063 |
+| Intel Core i9-14900K | 4 689 | 1.23x | 4.4 ms | 1.22 | $0.061 |
+| AMD EPYC 4565P | 4 715 | 1.23x | 4.4 ms | 1.22 | $0.061 |
+| AMD EPYC 9655P | 3 849 | 1.01x | 5.4 ms | 1.49 | $0.074 |
+| AMD EPYC 9755 | 3 526 | 0.92x | 5.9 ms | 1.63 | $0.081 |
+| AMD EPYC 9654 | 2 876 | 0.75x | 7.2 ms | 1.99 | $0.100 |
+| AMD EPYC 9354 | 2 766 | 0.72x | 7.5 ms | 2.07 | $0.104 |
+| Intel Xeon Gold 6448Y | 2 686 | 0.70x | 7.7 ms | 2.13 | $0.107 |
+| Intel Xeon Platinum 8480C | 2 370 | 0.62x | 8.7 ms | 2.42 | $0.121 |
+| Ampere Altra Max | 1 939 | 0.51x | 10.6 ms | 2.96 | $0.148 |
+
+The baseline is one `noul` question per request. This model is single-thread
+and CPU-bound. It does not cover memory bandwidth, NUMA, SMT, turbo limits, VM
+steal time, network, TLS, queueing or cold start.
+Server throughput scales with cores only while memory bandwidth allows it.
+Measure the target host before quoting a cost per million.
+
+For Python PyTorch, multiply the estimated p50 by 1.26. For NumPy, multiply by
+1.57. For JavaScript Node, multiply by 40.6.
+
 ## Calibration and accuracy
 
 Stage18 int8, thresholds fitted on dev only:
