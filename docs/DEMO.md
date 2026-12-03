@@ -9,6 +9,9 @@ samples on a clean checkout with no bundle installed:
 - `demo/public/api/precomputed.json`: 13 stage18 cases across all four heads;
 - `demo/public/api/precomputed_guard.json`: 10 Guard cases in 5 languages.
 
+Decidora is read-only in this checkout: fixed samples only. Guard is live at
+https://decidora.globus.studio/guard.html.
+
 ## Modes
 
 | mode | trigger | arbitrary text | latency |

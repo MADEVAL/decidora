@@ -8,6 +8,9 @@ The repository ships **no weights**. It ships a precomputed answer cache, so the
 built-in samples work on a clean checkout. Add a bundle to `models/` to enable
 arbitrary text.
 
+**Decidora is read-only in this checkout:** fixed samples only.
+**Guard is live:** https://decidora.globus.studio/guard.html.
+
 The inference code is Apache-2.0. The weights are a commercial product by
 Yevhen Leonidov, trained on a proprietary corpus from BotBlocker Security.
 Licensing: `sales@globus.studio`. Project: https://decidora.globus.studio/.

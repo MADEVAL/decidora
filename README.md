@@ -8,6 +8,7 @@ Calibrated decisions without text generation.</p>
 <p align="center">
   <a href="LICENSE"><img alt="Inference license" src="https://img.shields.io/badge/inference%20code-Apache--2.0-blue"></a>
   <a href="https://decidora.globus.studio/"><img alt="Website" src="https://img.shields.io/badge/website-decidora.globus.studio-2F5EE2"></a>
+  <a href="https://decidora.globus.studio/guard.html"><img alt="Guard demo" src="https://img.shields.io/badge/guard%20demo-live-success"></a>
   <img alt="Parameters" src="https://img.shields.io/badge/parameters-14%20239%20236-informational">
   <img alt="Bundle" src="https://img.shields.io/badge/int8-14.6%20MB-informational">
   <a href="demo/README.md"><img alt="Demo" src="https://img.shields.io/badge/demo-PHP%20%C2%B7%20no%20weights-success"></a>
@@ -65,6 +66,10 @@ block mask, so answers do not depend on question order.
 The demo is server-side PHP and ships **without weights**. It answers 13 fixed
 stage18 samples and 10 Guard samples from a precomputed cache, so it runs on a
 clean checkout.
+
+**Decidora is read-only here:** fixed samples only, no arbitrary text.
+**Guard is live:** try it at
+[decidora.globus.studio/guard.html](https://decidora.globus.studio/guard.html).
 
 ```powershell
 .\demo\run.cmd

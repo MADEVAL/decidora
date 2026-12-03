@@ -49,6 +49,10 @@ WordPress-плагина безопасности. Сайт продукта: [b
 stage18 и 10 кейсов Guard отдаются из precomputed-кэша, поэтому работают на
 чистом клоне.
 
+**Decidora здесь read-only:** только фиксированные кейсы, произвольного текста
+нет. **Guard можно попробовать на сайте:**
+[decidora.globus.studio/guard.html](https://decidora.globus.studio/guard.html).
+
 ```powershell
 .\demo\run.cmd
 # http://127.0.0.1:8082/models.html
