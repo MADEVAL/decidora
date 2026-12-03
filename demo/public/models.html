@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Decidora commercial demo: stage18 four typed answers, Guard, docs and server-side PHP deployment."
+    />
+    <title>Decidora - commercial demo</title>
+    <link rel="stylesheet" href="style.css?v=20261203-1" />
+    <link rel="stylesheet" href="brand.css?v=20261203-1" />
+      <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="models.html" aria-label="Decidora demos">
+          <img class="brand-logo" src="logo.svg" alt="" width="38" height="38" />
+          <span>Decidora</span>
+        </a>
+        <div style="margin-left:auto; display:flex; gap:8px"><a class="nav-link" style="margin-left:0" href="index.html">Demo</a><a class="nav-link" style="margin-left:0" href="guard.html">Guard</a><a class="nav-link" style="margin-left:0" href="engines.html">Engines</a><a class="nav-link" style="margin-left:0" href="docs.html">Docs</a><a class="nav-link" style="margin-left:0" href="about.html">About</a></div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Commercial demo · stage18 · Guard · PHP backend</p>
+            <h1>One message.<br /><em>Typed decisions.</em><br />Your stack.</h1>
+            <p class="lede">
+              Stage18 is the English decoder-free model: choice, noul, score and span. Guard is
+              the separate multilingual antispam model. This server-side demo protects the
+              weights; the same bundles also run in PyTorch, NumPy, JavaScript and Rust.
+            </p>
+            <div class="hero-stats">
+              <span><strong>14.2M</strong> stage18</span>
+              <span><strong>383</strong> input tokens</span>
+              <span><strong>7</strong> runtimes</span>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="cards-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Start here</p>
+              <h2 id="cards-title">Pages</h2>
+            </div>
+          </div>
+
+          <div class="model-grid">
+            <a class="model-card" href="index.html">
+              <span class="sample-tag">current</span>
+              <h2>Stage18 · four typed answers</h2>
+              <p>
+                The full test bench. choice, noul, score and span over one encoder pass.
+                Answers come from the PHP port on the server.
+              </p>
+              <div class="pill-row">
+                <span class="pill">4 heads</span>
+                <span class="pill">383 tokens</span>
+                <span class="pill">PHP 8.1+</span>
+              </div>
+            </a>
+
+            <a class="model-card" href="guard.html">
+              <span class="sample-tag">multilingual</span>
+              <h2>Guard · 22-language antispam</h2>
+              <p>
+                Separate 2.1M linear model over hashed character n-grams. Any script,
+                1,536-character window, spam/ham only. PHP backend, weights stay on the server.
+              </p>
+              <div class="pill-row">
+                <span class="pill">22 languages</span>
+                <span class="pill">noul only</span>
+                <span class="pill">PHP backend</span>
+              </div>
+            </a>
+
+            <a class="model-card" href="engines.html">
+              <span class="sample-tag">reference</span>
+              <h2>Inference engines</h2>
+              <p>
+                Every runtime in the repository: PyTorch, NumPy, PHP with and without the C
+                kernel, JavaScript and Rust. Latency and conformance in one place.
+              </p>
+              <div class="pill-row">
+                <span class="pill">7 runtimes</span>
+                <span class="pill">latency</span>
+                <span class="pill">conformance</span>
+              </div>
+            </a>
+
+            <a class="model-card" href="docs.html">
+              <span class="sample-tag">docs</span>
+              <h2>Technical documentation</h2>
+              <p>
+                Architecture, typed heads, Guard features, training recipe and held-out
+                experiments. Numbers and limitations in one place.
+              </p>
+              <div class="pill-row">
+                <span class="pill">architecture</span>
+                <span class="pill">experiments</span>
+                <span class="pill">limits</span>
+              </div>
+            </a>
+
+            <a class="model-card" href="about.html">
+              <span class="sample-tag">contract</span>
+              <h2>About the model and this demo</h2>
+              <p>
+                Model limits, the four heads, why Guard is separate, and what the PHP backend
+                protects - and what it does not.
+              </p>
+              <div class="pill-row">
+                <span class="pill">limits</span>
+                <span class="pill">deployment</span>
+                <span class="pill">plain HTML</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section aria-labelledby="table-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Contract</p>
+              <h2 id="table-title">What runs where</h2>
+            </div>
+          </div>
+
+          <table class="model-table">
+            <thead>
+              <tr>
+                <th>piece</th>
+                <th>location</th>
+                <th>reachable from browser</th>
+                <th>notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>bundle <code>int8/</code></td>
+                <td>server filesystem</td>
+                <td>no</td>
+                <td><code>../models/decidora-13.8m-stage18/int8</code>, outside <code>public/</code></td>
+              </tr>
+              <tr>
+                <td>PHP port</td>
+                <td><code>api/lib/Decidora.php</code></td>
+                <td>no</td>
+                <td>pure PHP, no <code>ext-ffi</code></td>
+              </tr>
+              <tr>
+                <td>API</td>
+                <td><code>POST api/answer.php</code></td>
+                <td>yes</td>
+                <td>validated input, read-only, rate limited</td>
+              </tr>
+              <tr>
+                <td>Guard <code>noul</code></td>
+                <td><code>models/decidora-13.8m-stage18/guard</code></td>
+                <td>no</td>
+                <td>2.1M linear, 1 536 chars / stride 768, PHP endpoint</td>
+              </tr>
+              <tr>
+                <td>pages</td>
+                <td><code>public/</code></td>
+                <td>yes</td>
+                <td><code>public/</code> is the web root</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="micro">
+            A client-side deployment downloads the weights to run; this page does not. That is the
+            only structural difference between the browser and server modes.
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        <span>Commercial demo. Not a safety filter.</span>
+        <span>Built by <a href="https://globus.studio" rel="noopener">GLOBUS.studio</a> · <a href="https://leonidov.dev" rel="noopener">Leonidov Yevhen</a></span>
+        <span>Sales: <a href="mailto:sales@globus.studio">sales@globus.studio</a></span>
+        <span>stage18 · four typed heads · pure-PHP backend</span>
+      </footer>
+    </div>
+  </body>
+</html>

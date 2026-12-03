@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Decidora Guard: 22-language antispam, 2.1M parameters, 1536-character window, served by the PHP backend."
+    />
+    <title>Decidora Guard - 22-language antispam</title>
+    <link rel="stylesheet" href="style.css?v=20261203-1" />
+    <link rel="stylesheet" href="brand.css?v=20261203-1" />
+      <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  </head>
+  <body class="theme-guard">
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="models.html" aria-label="All Decidora demos">
+          <img class="brand-logo" src="logo.svg" alt="" width="38" height="38" />
+          <span>Guard</span>
+        </a>
+        <div style="margin-left:auto; display:flex; gap:8px"><a class="nav-link" style="margin-left:0" href="models.html">Demos</a><a class="nav-link" style="margin-left:0" href="index.html">stage18</a><a class="nav-link" style="margin-left:0" href="docs.html">Docs</a><a class="nav-link" style="margin-left:0" href="about.html">About</a></div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Commercial demo · separate model · 22 languages · spam/ham only</p>
+            <h1>One message.<br /><em>One antispam score.</em><br />Any script.</h1>
+            <p class="lede">
+              Guard is not Decidora and not a multilingual Decidora. It is a 2.1M linear model
+              over hashed character n-grams. 1,536-character window, chunking 1,536 / 768,
+              served by the PHP backend. No <code>choice</code>, <code>score</code> or
+              <code>span</code>.
+            </p>
+            <div class="hero-stats">
+              <span><strong>2.1M</strong> parameters</span>
+              <span><strong>22</strong> languages</span>
+              <span><strong>8.0 MB</strong> float32 weights</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="samples" aria-labelledby="samples-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Test bench</p>
+              <h2 id="samples-title">Try a language</h2>
+            </div>
+          </div>
+          <div id="samples" class="sample-grid"></div>
+        </section>
+
+        <div class="workspace">
+          <section class="panel input-panel" aria-labelledby="input-title">
+            <div class="panel-head">
+              <h2 id="input-title">Message</h2>
+              <span id="model-state" class="model-state">PHP runtime</span>
+            </div>
+
+            <label for="state">Text, any script</label>
+            <textarea id="state" rows="8" spellcheck="false"></textarea>
+
+            <label for="lang">Language for calibration</label>
+            <select id="lang"></select>
+            <p class="micro">
+              One shared linear model. No per-language weights. Guard is not a language
+              detector: choose a language to apply its temperature and FPR-5% threshold.
+              <code>auto</code> uses the global calibration and is more conservative.
+            </p>
+
+            <button id="run" type="button">Score with Guard</button>
+          </section>
+
+          <section class="panel result-panel" aria-labelledby="result-title">
+            <div class="panel-head">
+              <h2 id="result-title">Guard answer</h2>
+              <span id="status" class="status">Checking backend…</span>
+            </div>
+
+            <div id="result" class="result guard-result" aria-live="polite">
+              <div class="empty">
+                <strong>Pick a sample</strong>
+                <span>The PHP backend scores the message; the Guard bundle stays on the server.</span>
+              </div>
+            </div>
+
+            <details class="raw">
+              <summary>Raw response</summary>
+              <pre id="output"></pre>
+            </details>
+          </section>
+        </div>
+      </main>
+
+      <footer>
+        <span>Commercial demo. Not a safety filter.</span>
+        <span>Built by <a href="https://globus.studio" rel="noopener">GLOBUS.studio</a> · <a href="https://leonidov.dev" rel="noopener">Leonidov Yevhen</a></span>
+        <span>Sales: <a href="mailto:sales@globus.studio">sales@globus.studio</a></span>
+        <span>Guard 2.1M · 22 languages · noul spam/ham · 1536 chars / stride 768 · PHP backend</span>
+      </footer>
+    </div>
+
+    <script type="module" src="guard-app.js?v=20261203-1"></script>
+  </body>
+</html>

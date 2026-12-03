@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="14 18 539 539" role="img" aria-label="Decidora logo">
+  <defs>
+    <linearGradient id="decidora-blue" x1="0" y1="18" x2="0" y2="556" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3B7DF6"/>
+      <stop offset="0.30" stop-color="#3873F3"/>
+      <stop offset="0.55" stop-color="#2F5EE2"/>
+      <stop offset="0.78" stop-color="#2750CD"/>
+      <stop offset="1" stop-color="#264DCA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- D body -->
+  <path fill="url(#decidora-blue)" d="
+    M 31 18
+    L 307 18
+    A 245 269 0 0 1 307 556
+    L 96 556
+    Q 82 556 90 545.5
+    L 206 429.5
+    L 298 429.5
+    A 126 139 0 0 0 298 150.3
+    L 130 150.3
+    L 21 42.5
+    A 14 14 0 0 1 31 18
+    Z"/>
+
+  <!-- Left flag -->
+  <path fill="url(#decidora-blue)" d="
+    M 15 127.5
+    L 135 234
+    L 135 419
+    L 15 538
+    Z"/>
+
+  <!-- Check mark -->
+  <path fill="none" stroke="url(#decidora-blue)" stroke-width="60" stroke-linecap="round" stroke-linejoin="round" d="
+    M 206 292
+    L 249 336
+    L 332 251"/>
+</svg>

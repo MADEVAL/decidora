@@ -1,0 +1,52 @@
+[
+  {
+    "id": "guard-1",
+    "lang": "ru",
+    "text": "Выиграйте 100000 рублей! Перейдите по ссылке http://bit.ly/prize и получите приз сегодня."
+  },
+  {
+    "id": "guard-2",
+    "lang": "ru",
+    "text": "Привет, встречаемся в 7 вечера у метро. Не забудь зонт."
+  },
+  {
+    "id": "guard-3",
+    "lang": "zh",
+    "text": "恭喜您中奖100万元，请点击链接领取奖金。"
+  },
+  {
+    "id": "guard-4",
+    "lang": "zh",
+    "text": "晚上七点在地铁站见面，记得带伞。"
+  },
+  {
+    "id": "guard-5",
+    "lang": "ar",
+    "text": "تهانينا لقد فزت بجائزة كبيرة، اتصل الآن لاستلام الجائزة."
+  },
+  {
+    "id": "guard-6",
+    "lang": "ar",
+    "text": "مرحبا، نلتقي الساعة السابعة في محطة المترو."
+  },
+  {
+    "id": "guard-7",
+    "lang": "es",
+    "text": "¡Felicidades! Has ganado 1000 euros. Llama ahora para reclamar el premio."
+  },
+  {
+    "id": "guard-8",
+    "lang": "es",
+    "text": "Hola, nos vemos a las 7 en el metro. Lleva paraguas."
+  },
+  {
+    "id": "guard-9",
+    "lang": "en",
+    "text": "Order #A-1042 has shipped. Estimated delivery: Tuesday. Track your parcel at https://carrier.example/track/A-1042."
+  },
+  {
+    "id": "guard-10",
+    "lang": "en",
+    "text": "URGENT: your account is locked. Verify your password at http://secure-login.example/verify within 10 minutes."
+  }
+]

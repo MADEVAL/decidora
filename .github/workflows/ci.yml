@@ -1,0 +1,83 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install CPU torch
+        run: pip install --index-url https://download.pytorch.org/whl/cpu torch
+      - name: Install package
+        run: pip install -e ".[dev]"
+      - name: Tests
+        run: python -m pytest -q
+      - name: Toy bundle
+        run: python scripts/make_toy_bundle.py fixtures/toy
+      - name: NumPy conformance
+        run: python scripts/conformance_numpy.py fixtures/toy tests/data/tasks.jsonl
+
+  ports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install CPU torch
+        run: pip install --index-url https://download.pytorch.org/whl/cpu torch
+      - name: Install package
+        run: pip install -e ".[dev]"
+      - name: Toy bundle
+        run: python scripts/make_toy_bundle.py fixtures/toy
+      - name: JavaScript example
+        run: node examples/js_answer.mjs fixtures/toy
+      - name: JavaScript golden
+        run: python ports/js/conformance.py --bundle fixtures/toy --out golden-toy.json
+      - name: JavaScript conformance
+        run: node ports/js/conformance.mjs golden-toy.json fixtures/toy
+      - name: PHP syntax
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq php-cli php-mbstring php-intl
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PHP
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq php-cli php-mbstring php-intl jq
+      - name: Start demo without weights
+        run: |
+          php -d opcache.enable_cli=1 -d opcache.jit_buffer_size=64M -d opcache.jit=1255 \
+            -S 127.0.0.1:8082 -t demo/public > /tmp/php.log 2>&1 &
+          sleep 2
+          curl -fsS http://127.0.0.1:8082/api/health.php | tee /tmp/health.json
+          jq -e '.ok == true and .mode == "precomputed"' /tmp/health.json
+      - name: Precomputed answer
+        run: |
+          jq -c '.[0] | {state: .state, questions: [.question]}' demo/tools/cases.json > /tmp/request.json
+          curl -fsS -X POST -H 'Content-Type: application/json' \
+            --data-binary @/tmp/request.json http://127.0.0.1:8082/api/answer.php | tee /tmp/answer.json
+          jq -e '.cached == true and .cache == "precomputed"' /tmp/answer.json
+      - name: Precomputed Guard answer
+        run: |
+          jq -c '{text: .[0].text, lang: .[0].lang}' demo/tools/guard_cases.json > /tmp/guard.json
+          curl -fsS -X POST -H 'Content-Type: application/json' \
+            --data-binary @/tmp/guard.json http://127.0.0.1:8082/api/guard.php | tee /tmp/guard-answer.json
+          jq -e '.cached == true and (.decision == "spam" or .decision == "ham")' /tmp/guard-answer.json

@@ -1,0 +1,197 @@
+{
+    "format": "decidora-demo-guard-cache",
+    "version": 1,
+    "generated_by": "demo/tools/build_precomputed_guard.php",
+    "entries": [
+        {
+            "id": "guard-1",
+            "lang": "ru",
+            "text": "Выиграйте 100000 рублей! Перейдите по ссылке http://bit.ly/prize и получите приз сегодня.",
+            "result": {
+                "p": 0.9956492500915705,
+                "p_raw": 0.949494393689492,
+                "logit": 2.9338452795786516,
+                "threshold": 0.2087068282033985,
+                "long_threshold": null,
+                "temperature": 0.54,
+                "lang": "ru",
+                "source": "language",
+                "decision": "spam",
+                "chars": 89,
+                "words": 11,
+                "windows": 1
+            }
+        },
+        {
+            "id": "guard-2",
+            "lang": "ru",
+            "text": "Привет, встречаемся в 7 вечера у метро. Не забудь зонт.",
+            "result": {
+                "p": 0.08017576598272277,
+                "p_raw": 0.21122134957729405,
+                "logit": -1.3175791032911408,
+                "threshold": 0.2087068282033985,
+                "long_threshold": null,
+                "temperature": 0.54,
+                "lang": "ru",
+                "source": "language",
+                "decision": "ham",
+                "chars": 55,
+                "words": 10,
+                "windows": 1
+            }
+        },
+        {
+            "id": "guard-3",
+            "lang": "zh",
+            "text": "恭喜您中奖100万元，请点击链接领取奖金。",
+            "result": {
+                "p": 0.729398632926335,
+                "p_raw": 0.6624586395479825,
+                "logit": 0.6742700727490505,
+                "threshold": 0.508334389707909,
+                "long_threshold": null,
+                "temperature": 0.6799999999999999,
+                "lang": "zh",
+                "source": "language",
+                "decision": "spam",
+                "chars": 21,
+                "words": 1,
+                "windows": 1
+            }
+        },
+        {
+            "id": "guard-4",
+            "lang": "zh",
+            "text": "晚上七点在地铁站见面，记得带伞。",
+            "result": {
+                "p": 0.1072221655847305,
+                "p_raw": 0.1913571699296181,
+                "logit": -1.44121564257844,
+                "threshold": 0.508334389707909,
+                "long_threshold": null,
+                "temperature": 0.6799999999999999,
+                "lang": "zh",
+                "source": "language",
+                "decision": "ham",
+                "chars": 16,
+                "words": 1,
+                "windows": 1
+            }
+        },
+        {
+            "id": "guard-5",
+            "lang": "ar",
+            "text": "تهانينا لقد فزت بجائزة كبيرة، اتصل الآن لاستلام الجائزة.",
+            "result": {
+                "p": 0.5809001768358981,
+                "p_raw": 0.540718350830802,
+                "logit": 0.16323489821331305,
+                "threshold": 0.03178094672148419,
+                "long_threshold": null,
+                "temperature": 0.5,
+                "lang": "ar",
+                "source": "language",
+                "decision": "spam",
+                "chars": 56,
+                "words": 9,
+                "windows": 1
+            }
+        },
+        {
+            "id": "guard-6",
+            "lang": "ar",
+            "text": "مرحبا، نلتقي الساعة السابعة في محطة المترو.",
+            "result": {
+                "p": 0.0009866822439662034,
+                "p_raw": 0.030469443259653232,
+                "logit": -3.4600876711499993,
+                "threshold": 0.03178094672148419,
+                "long_threshold": null,
+                "temperature": 0.5,
+                "lang": "ar",
+                "source": "language",
+                "decision": "ham",
+                "chars": 43,
+                "words": 7,
+                "windows": 1
+            }
+        },
+        {
+            "id": "guard-7",
+            "lang": "es",
+            "text": "¡Felicidades! Has ganado 1000 euros. Llama ahora para reclamar el premio.",
+            "result": {
+                "p": 0.9918192927327963,
+                "p_raw": 0.9556622409070124,
+                "logit": 3.0705678823979157,
+                "threshold": 0.6953345307270208,
+                "long_threshold": null,
+                "temperature": 0.64,
+                "lang": "es",
+                "source": "language",
+                "decision": "spam",
+                "chars": 73,
+                "words": 11,
+                "windows": 1
+            }
+        },
+        {
+            "id": "guard-8",
+            "lang": "es",
+            "text": "Hola, nos vemos a las 7 en el metro. Lleva paraguas.",
+            "result": {
+                "p": 0.008262574596988407,
+                "p_raw": 0.04461082730818465,
+                "logit": -3.064142173821939,
+                "threshold": 0.6953345307270208,
+                "long_threshold": null,
+                "temperature": 0.64,
+                "lang": "es",
+                "source": "language",
+                "decision": "ham",
+                "chars": 52,
+                "words": 11,
+                "windows": 1
+            }
+        },
+        {
+            "id": "guard-9",
+            "lang": "en",
+            "text": "Order #A-1042 has shipped. Estimated delivery: Tuesday. Track your parcel at https://carrier.example/track/A-1042.",
+            "result": {
+                "p": 0.785936754354299,
+                "p_raw": 0.6744406047853229,
+                "logit": 0.7283386948514623,
+                "threshold": 0.7630751534230049,
+                "long_threshold": null,
+                "temperature": 0.56,
+                "lang": "en",
+                "source": "language",
+                "decision": "spam",
+                "chars": 114,
+                "words": 12,
+                "windows": 1
+            }
+        },
+        {
+            "id": "guard-10",
+            "lang": "en",
+            "text": "URGENT: your account is locked. Verify your password at http://secure-login.example/verify within 10 minutes.",
+            "result": {
+                "p": 0.9998668056805294,
+                "p_raw": 0.9932884968941655,
+                "logit": 4.9971982167492275,
+                "threshold": 0.7630751534230049,
+                "long_threshold": null,
+                "temperature": 0.56,
+                "lang": "en",
+                "source": "language",
+                "decision": "spam",
+                "chars": 109,
+                "words": 13,
+                "windows": 1
+            }
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+ports/rust/target/
+ports/php/*.dll
+ports/php/*.pdb
+ports/php/*.so
+ports/php/*.lib
+
+# Local data and checkpoints are never tracked in this repository
+data/*
+!data/README.md
+artifacts/
+*.pt
+*.pth
+
+# Model bundles are not part of this repository
+demo/models/*
+!demo/models/.gitignore
+!demo/models/README.md
+fixtures/toy/
+
+# OS and editor
+.DS_Store
+Thumbs.db

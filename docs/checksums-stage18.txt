@@ -1,0 +1,12 @@
+# SHA256 for the stage18 research build. Weights are not in this repository.
+# Paths are only used for the basename.
+6a58f66267eb98d6081535e4ab05df2de74ad60a27a972bfc2ae14253885e1df  int8/model.bin
+49e4c23bf57e644023613060847b9b4c46b9e158f71f178f959077272f664bb7  int8/meta.json
+3a2bc8242bf6741ce0a2abb39fc242bdd9f60eee75659ea852804e0644a95a6c  int8/temperatures.json
+f3c997aa12edc0e6e8b39000ae4e35bd0638fdc981d66e9ea487fd6aec1997c4  int8/tokenizer.json
+240fcb069d9f446c00174ec10b524f9374e4ad19e619445ef2354bdb3381af75  q4/model.bin
+6dde930406fec4a7f8aa952608124c9c7719a2d9cf6f797d0a3141aa7e6552ad  q4/meta.json
+74eba7c55d0953455b4e0e853f93c341cd0448f8e509f50e59269597ef43274a  guard/model.bin
+95217a1f3e7af570abc6d797842c0930814df1d802f6cad5b1f35d6cfee1d724  guard/meta.json
+48c6251ca6319664b1d4fa60dc4a0905d8dda9bbac953d4e9b286b0ebdf1a202  guard/calibration.json
+69c06ef2d3af647f2ff7c70c4478c1a1b3789ae7e349882e461a1cda9f9b301d  guard/policy.json

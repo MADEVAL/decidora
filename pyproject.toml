@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decidora"
+version = "0.8.0"
+description = "Typed decision model: one encoder pass, calibrated answers without generation."
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.2",
+  "numpy>=1.24",
+  "tokenizers>=0.15",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+synthetic = ["mimesis>=22"]
+data = ["pyarrow>=15"]
+
+[project.scripts]
+decidora = "decidora.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

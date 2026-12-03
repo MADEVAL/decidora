@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Decidora commercial demo: stage18 typed heads, the PHP backend, Guard, and deployment options."
+    />
+    <title>Decidora - about the model and this demo</title>
+    <link rel="stylesheet" href="style.css?v=20261203-1" />
+    <link rel="stylesheet" href="brand.css?v=20261203-1" />
+      <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="models.html" aria-label="Decidora demos">
+          <img class="brand-logo" src="logo.svg" alt="" width="38" height="38" />
+          <span>Decidora</span>
+        </a>
+        <div style="margin-left:auto; display:flex; gap:8px"><a class="nav-link" style="margin-left:0" href="index.html">Demo</a><a class="nav-link" style="margin-left:0" href="guard.html">Guard</a><a class="nav-link" style="margin-left:0" href="engines.html">Engines</a><a class="nav-link" style="margin-left:0" href="models.html">Pages</a><a class="nav-link" style="margin-left:0" href="docs.html">Docs</a></div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Commercial demo · model guide</p>
+            <h1>One model.<br /><em>Four decisions.</em><br />Your deployment.</h1>
+            <p class="lede">
+              Stage18 answers English typed questions in one encoder pass. The same bundle runs
+              in PyTorch, NumPy, PHP, JavaScript and Rust. This deployment serves it from PHP, so
+              the browser gets an answer, not the weights; client-side and embedded modes remain
+              available.
+            </p>
+            <div class="hero-stats">
+              <span><strong>7</strong> runtimes</span>
+              <span><strong>4</strong> typed heads</span>
+              <span><strong>2</strong> models</span>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="decidora-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">English model</p>
+              <h2 id="decidora-title">Stage18</h2>
+            </div>
+          </div>
+
+          <table class="model-table">
+            <tbody>
+              <tr><th>parameters</th><td>14 239 236</td></tr>
+              <tr><th>layers / hidden / FF</th><td>12 / 256 / 1 024</td></tr>
+              <tr><th>state</th><td>383 input tokens</td></tr>
+              <tr><th>question</th><td>192 tokens</td></tr>
+              <tr><th>span</th><td>32 tokens</td></tr>
+              <tr><th>heads</th><td>choice, noul, score, span</td></tr>
+              <tr><th>tokenizer</th><td>WordPiece 30 531</td></tr>
+              <tr><th>language</th><td>English</td></tr>
+            </tbody>
+          </table>
+
+          <p class="micro">
+            <code>choice</code> picks an option. <code>noul</code> scores a statement.
+            <code>score</code> ranks an ordered level. <code>span</code> extracts a fragment.
+            Questions are isolated by a block mask, so their order does not change an answer.
+            State beyond the limit is silently truncated; an overlong question is rejected.
+          </p>
+        </section>
+
+        <section aria-labelledby="demo-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">This deployment</p>
+              <h2 id="demo-title">Decidora Demo</h2>
+            </div>
+          </div>
+
+          <table class="model-table">
+            <tbody>
+              <tr><th>runtime</th><td>PHP 8.1+, pure PHP</td></tr>
+              <tr><th>C kernel</th><td>off (<code>DECIDORA_KERNEL=none</code>)</td></tr>
+              <tr><th>BLAS</th><td>off (<code>DECIDORA_BLAS=none</code>)</td></tr>
+              <tr><th>bundle</th><td><code>../models/decidora-13.8m-stage18/int8</code>, outside <code>public/</code></td></tr>
+              <tr><th>web root</th><td><code>public/</code>; no nginx rewrite needed</td></tr>
+              <tr><th>API</th><td><code>POST api/answer.php</code>, JSON in and out</td></tr>
+              <tr><th>limits</th><td>read-only: 13 fixed cases; 30 requests/minute/IP</td></tr>
+              <tr><th>latency</th><td>0.44-0.76 s per question, 1.21 s for four questions</td></tr>
+            </tbody>
+          </table>
+
+          <p class="micro">
+            The UI is the same test bench as the browser demo. Only the inference source changed:
+            <code>app.js</code> calls <code>api/answer.php</code> instead of loading
+            <code>model.bin</code>. The visual design is unchanged.
+          </p>
+        </section>
+
+        <section aria-labelledby="options-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Flexibility</p>
+              <h2 id="options-title">One bundle, several deployment modes</h2>
+            </div>
+          </div>
+
+          <div class="model-grid">
+            <a class="model-card" href="models.html">
+              <h2>Precomputed / zero weights</h2>
+              <p>
+                This checkout answers its predefined samples from a cache. No bundle, no
+                download, no server cost; install weights later to unlock arbitrary text.
+              </p>
+              <div class="pill-row">
+                <span class="pill">no weights</span>
+                <span class="pill">instant</span>
+              </div>
+            </a>
+
+            <a class="model-card" href="index.html">
+              <h2>PHP server / this demo</h2>
+              <p>
+                Keep the bundle on the server, call <code>api/answer.php</code> and return typed
+                answers. Pure PHP, no native build; this is the mode used here.
+              </p>
+              <div class="pill-row">
+                <span class="pill">weights protected</span>
+                <span class="pill">PHP 8.1+</span>
+              </div>
+            </a>
+
+            <a class="model-card" href="engines.html">
+              <h2>Python / GPU service</h2>
+              <p>
+                PyTorch or NumPy for throughput, batching and GPU. The reference implementation
+                and the fastest path for larger traffic.
+              </p>
+              <div class="pill-row">
+                <span class="pill">PyTorch</span>
+                <span class="pill">NumPy</span>
+              </div>
+            </a>
+
+            <a class="model-card" href="engines.html">
+              <h2>Embedded / native</h2>
+              <p>
+                PHP with the C kernel reaches about 5.4 ms; the Rust int8 port covers
+                <code>noul</code> for small native deployments.
+              </p>
+              <div class="pill-row">
+                <span class="pill">C kernel</span>
+                <span class="pill">Rust</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section aria-labelledby="guard-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Multilingual model</p>
+              <h2 id="guard-title">Guard</h2>
+            </div>
+          </div>
+
+          <table class="model-table">
+            <tbody>
+              <tr><th>parameters</th><td>2 097 153</td></tr>
+              <tr><th>features</th><td>hashed char n-grams and message features</td></tr>
+              <tr><th>window</th><td>1 536 characters; chunk 1 536 / 768</td></tr>
+              <tr><th>language</th><td>22 languages</td></tr>
+              <tr><th>heads</th><td><code>noul</code> spam/ham only</td></tr>
+              <tr><th>runtime</th><td>PHP backend here; PyTorch, NumPy, JS and Rust available</td></tr>
+            </tbody>
+          </table>
+
+          <p class="micro">
+            Guard is not a multilingual Decidora. It does not do intent, sentiment, or span
+            extraction. English antispam goes to Decidora; non-English antispam goes to Guard.
+            This demo scores Guard in pure PHP; the 8 MB weights stay in <code>models/</code>.
+          </p>
+        </section>
+
+        <section aria-labelledby="protect-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Threat model</p>
+              <h2 id="protect-title">What this deployment protects</h2>
+            </div>
+          </div>
+
+          <div class="model-grid">
+            <a class="model-card" href="engines.html">
+              <h2>Protected</h2>
+              <p>
+                Casual download of <code>model.bin</code>, copying the bundle from a public page,
+                and running the model offline after visiting the demo. The browser has no weights
+                to cache.
+              </p>
+              <div class="pill-row">
+                <span class="pill">no bundle over HTTP</span>
+                <span class="pill">no client cache</span>
+              </div>
+            </a>
+
+            <a class="model-card" href="engines.html">
+              <h2>Not protected</h2>
+              <p>
+                A compromised server, a hosting administrator, or someone with filesystem access.
+                The API also returns probabilities, which makes output distillation easier.
+                Remove them from the response if you publish the demo widely.
+              </p>
+              <div class="pill-row">
+                <span class="pill">server access</span>
+                <span class="pill">query distillation</span>
+              </div>
+            </a>
+
+            <a class="model-card" href="index.html">
+              <h2>Operational limits</h2>
+              <p>
+                This public demo rate-limits requests and answers one PHP process at a time.
+                Use php-fpm, a web-server rate limit and a cache in front for commercial traffic.
+              </p>
+              <div class="pill-row">
+                <span class="pill">rate limited</span>
+                <span class="pill">single process</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section aria-labelledby="links-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Test</p>
+              <h2 id="links-title">Open a page</h2>
+            </div>
+          </div>
+
+          <div class="model-grid">
+            <a class="model-card" href="index.html">
+              <h2>Stage18 demo</h2>
+              <p>Four typed heads, 383 tokens, PHP backend.</p>
+            </a>
+            <a class="model-card" href="guard.html">
+              <h2>Guard demo</h2>
+              <p>22-language antispam, spam/ham, PHP backend.</p>
+            </a>
+            <a class="model-card" href="engines.html">
+              <h2>Inference engines</h2>
+              <p>Every runtime, with latency and conformance numbers.</p>
+            </a>
+            <a class="model-card" href="docs.html">
+              <h2>Technical documentation</h2>
+              <p>Architecture, training, experiments and limits.</p>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>Commercial demo. Not a safety filter.</span>
+        <span>Built by <a href="https://globus.studio" rel="noopener">GLOBUS.studio</a> · <a href="https://leonidov.dev" rel="noopener">Leonidov Yevhen</a></span>
+        <span>Sales: <a href="mailto:sales@globus.studio">sales@globus.studio</a></span>
+        <span>Decidora Demo · stage18 · Guard</span>
+      </footer>
+    </div>
+  </body>
+</html>

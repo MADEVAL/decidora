@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Decidora stage18: four typed answers, 383 input tokens, served by the pure-PHP port. The bundle stays on the server."
+    />
+    <title>Decidora stage18 - four typed answers, 383 tokens</title>
+    <link rel="stylesheet" href="style.css?v=20261203-1" />
+    <link rel="stylesheet" href="brand.css?v=20261203-1" />
+      <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  </head>
+  <body data-preset="stage18" class="theme-stage18">
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="models.html" aria-label="All Decidora demos">
+          <img class="brand-logo" src="logo.svg" alt="" width="38" height="38" />
+          <span>Decidora stage18</span>
+        </a>
+        <div style="margin-left:auto; display:flex; gap:8px"><a class="nav-link" style="margin-left:0" href="models.html">Demos</a><a class="nav-link" style="margin-left:0" href="guard.html">Guard</a><a class="nav-link" style="margin-left:0" href="engines.html">Engines</a><a class="nav-link" style="margin-left:0" href="docs.html">Docs</a><a class="nav-link" style="margin-left:0" href="about.html">About</a></div>
+        <div class="badges" aria-label="Model details">
+          <span>14.2M params</span>
+          <span>4 answer types</span>
+          <span>pure PHP</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow" id="hero-eyebrow">Commercial demo · stage18 int8 · PHP backend</p>
+            <h1 id="hero-title">One message.<br /><em>Four decisions.</em><br />383 tokens.</h1>
+            <p class="lede" id="hero-lede">
+              Current release served by the PHP port. Read-only demo: pick a case and the text,
+              question and mode stay fixed; the int8 bundle never reaches the browser.
+            </p>
+            <div class="hero-stats">
+              <span><strong>1</strong> encoder pass</span>
+              <span><strong>4</strong> head types</span>
+              <span><strong>0</strong> generated tokens</span>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="decoy-card decoy-a">
+              <span>span</span>
+              <strong>3:45pm</strong>
+              <small>p_span 0.98</small>
+            </div>
+            <div class="decoy-card decoy-b">
+              <span>choice</span>
+              <strong>payments</strong>
+              <small>52.1% confidence</small>
+            </div>
+            <div class="signal-card">
+              <div class="signal-head">
+                <span>one encoder pass</span>
+                <span class="signal-dot"></span>
+              </div>
+              <div class="signal-main">
+                <span class="signal-label">noul</span>
+                <strong>0.9997</strong>
+                <span class="signal-verdict">spam</span>
+              </div>
+              <div class="signal-track"><i></i></div>
+              <div class="signal-foot">
+                <span>threshold 0.9500</span>
+                <span>calibrated</span>
+              </div>
+            </div>
+            <div class="decoy-card decoy-c">
+              <span>score</span>
+              <strong>medium</strong>
+              <small>expected 0.307</small>
+            </div>
+          </div>
+        </section>
+
+        <div class="readonly-banner" role="note">
+          <strong>Read-only demo</strong>
+          <span>Decidora answers are fixed to 13 cases. Custom text and modes are disabled.</span>
+          <span>Guard is fully interactive: <a href="guard.html">open the Guard demo</a>.</span>
+          <span>Sales: <a href="mailto:sales@globus.studio">sales@globus.studio</a></span>
+        </div>
+
+        <section class="samples" aria-labelledby="samples-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Test bench</p>
+              <h2 id="samples-title">Choose a case</h2>
+            </div>
+            <div class="sample-actions">
+              <div id="sample-filters" class="filters" aria-label="Filter samples">
+                <button type="button" data-filter="all" class="active">All</button>
+                <button type="button" data-filter="noul">noul</button>
+                <button type="button" data-filter="choice">choice</button>
+                <button type="button" data-filter="score">score</button>
+                <button type="button" data-filter="span">span</button>
+              </div>
+              <button id="shuffle" class="shuffle" type="button">Surprise me</button>
+            </div>
+          </div>
+          <div id="samples" class="sample-grid"></div>
+        </section>
+
+        <div class="workspace">
+          <section class="panel input-panel" aria-labelledby="input-title">
+            <div class="panel-head">
+              <h2 id="input-title">Input</h2>
+              <span id="model-state" class="model-state loading">checking backend</span>
+            </div>
+
+            <label for="state">Message</label>
+            <textarea id="state" rows="6" spellcheck="false" readonly></textarea>
+
+            <div class="task-tabs" role="tablist" aria-label="Question type">
+              <button type="button" data-task="noul" role="tab" disabled>noul</button>
+              <button type="button" data-task="choice" role="tab" disabled>choice</button>
+              <button type="button" data-task="score" role="tab" disabled>score</button>
+              <button type="button" data-task="span" role="tab" disabled>span</button>
+            </div>
+
+            <label for="question">Question or statement</label>
+            <input id="question" type="text" spellcheck="false" readonly />
+
+            <div id="options-wrap" hidden>
+              <label for="options">Options, one per line</label>
+              <textarea id="options" rows="4" spellcheck="false" readonly></textarea>
+            </div>
+
+            <button id="run" type="button" disabled>Run selected case</button>
+            <p class="micro">
+              Read-only demo. Each case fixes the text, question and mode; custom input stays
+              disabled so every answer is served from the precomputed sample set.
+            </p>
+          </section>
+
+          <section class="panel result-panel" aria-labelledby="result-title">
+            <div class="panel-head">
+              <h2 id="result-title">Answer</h2>
+              <span id="status" class="status">Checking PHP backend…</span>
+            </div>
+
+            <div id="result" class="result" aria-live="polite">
+              <div class="empty">
+                <strong>Preparing the server model</strong>
+                <span>The PHP port loads the int8 bundle on the server and computes one encoder pass.</span>
+              </div>
+            </div>
+
+            <details class="raw">
+              <summary>Raw response</summary>
+              <pre id="output"></pre>
+            </details>
+          </section>
+        </div>
+      </main>
+
+      <footer>
+        <span>Commercial demo. Not a safety filter.</span>
+        <span>Built by <a href="https://globus.studio" rel="noopener">GLOBUS.studio</a> · <a href="https://leonidov.dev" rel="noopener">Leonidov Yevhen</a></span>
+        <span id="footer-model">stage18 int8 · pure PHP · no C kernel · no BLAS</span>
+      </footer>
+    </div>
+
+    <script>
+      (() => {
+        const fail = (message) => {
+          const status = document.querySelector("#status");
+          const state = document.querySelector("#model-state");
+          if (status) status.textContent = message;
+          if (state) {
+            state.className = "model-state error";
+            state.textContent = "script failed";
+          }
+        };
+        window.addEventListener("error", (event) => {
+          if (!window.__decidoraStarted) fail(event.message || "Demo script failed to load.");
+        });
+        window.addEventListener("unhandledrejection", (event) => {
+          if (!window.__decidoraStarted) fail(String(event.reason?.message || event.reason || "Request failed."));
+        });
+        setTimeout(() => {
+          if (!window.__decidoraStarted) {
+            fail("Demo script did not start. Serve the demo from the web root and check that api/answer.php is reachable.");
+          }
+        }, 8000);
+      })();
+    </script>
+    <script type="module" src="app.js?v=20261203-1"></script>
+  </body>
+</html>

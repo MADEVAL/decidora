@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Decidora inference engines: PyTorch, NumPy, PHP (three modes), JavaScript and Rust. Latency and conformance numbers."
+    />
+    <title>Decidora - inference engines and timings</title>
+    <link rel="stylesheet" href="style.css?v=20261203-1" />
+    <link rel="stylesheet" href="brand.css?v=20261203-1" />
+      <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="models.html" aria-label="Decidora demos">
+          <img class="brand-logo" src="logo.svg" alt="" width="38" height="38" />
+          <span>Decidora</span>
+        </a>
+        <div style="margin-left:auto; display:flex; gap:8px"><a class="nav-link" style="margin-left:0" href="index.html">Demo</a><a class="nav-link" style="margin-left:0" href="guard.html">Guard</a><a class="nav-link" style="margin-left:0" href="models.html">Pages</a><a class="nav-link" style="margin-left:0" href="docs.html">Docs</a><a class="nav-link" style="margin-left:0" href="about.html">About</a></div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Reference · every runtime · one bundle format</p>
+            <h1>One model.<br /><em>Seven runtimes.</em><br />Different trade-offs.</h1>
+            <p class="lede">
+              The same stage18 int8 bundle is read by PyTorch, NumPy, PHP in three modes,
+              JavaScript and Rust. The heads agree; the latency does not. This page collects the
+              published numbers and the local demo measurement in one place.
+            </p>
+            <div class="hero-stats">
+              <span><strong>7</strong> runtime paths</span>
+              <span><strong>5.4 ms</strong> fastest p50</span>
+              <span><strong>1.2 s</strong> pure-PHP p50</span>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="runtimes-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Matrix</p>
+              <h2 id="runtimes-title">Runtimes</h2>
+            </div>
+          </div>
+
+          <table class="model-table">
+            <thead>
+              <tr>
+                <th>engine</th>
+                <th>path</th>
+                <th>heads</th>
+                <th>needs</th>
+                <th>noul int8 p50</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PyTorch</td>
+                <td><code>src/decidora/inference.py</code></td>
+                <td>all 4</td>
+                <td>torch</td>
+                <td>6.8 ms</td>
+              </tr>
+              <tr>
+                <td>NumPy</td>
+                <td><code>src/decidora/numpy_runtime.py</code></td>
+                <td>all 4 on stage18</td>
+                <td>numpy</td>
+                <td>8.5 ms</td>
+              </tr>
+              <tr>
+                <td>PHP + C kernel</td>
+                <td><code>ports/php/Decidora.php</code> + <code>Kernel.php</code></td>
+                <td>all 4</td>
+                <td>PHP 8.1+, mbstring, ext-ffi, OpenBLAS</td>
+                <td>5.4 ms</td>
+              </tr>
+              <tr>
+                <td>PHP + OpenBLAS</td>
+                <td><code>ports/php/Decidora.php</code> + <code>Blas.php</code></td>
+                <td>all 4</td>
+                <td>PHP 8.1+, mbstring, ext-ffi, OpenBLAS</td>
+                <td>0.2-0.31 s</td>
+              </tr>
+              <tr>
+                <td>PHP pure - this demo</td>
+                <td><code>ports/php/Decidora.php</code></td>
+                <td>all 4</td>
+                <td>PHP 8.1+, mbstring</td>
+                <td>0.5-0.9 s</td>
+              </tr>
+              <tr>
+                <td>JavaScript</td>
+                <td><code>ports/js/decidora.mjs</code></td>
+                <td>all 4</td>
+                <td>Node or a browser</td>
+                <td>219 ms, Node</td>
+              </tr>
+              <tr>
+                <td>Rust</td>
+                <td><code>ports/rust/</code></td>
+                <td><code>noul</code> only</td>
+                <td>int8 bundle, GNU/MinGW on Windows</td>
+                <td>28.3 ms</td>
+              </tr>
+              <tr>
+                <td>Guard <span class="pill">separate model</span></td>
+                <td><code>src/decidora/guard.py</code>, <code>ports/js/guard.mjs</code>, <code>api/lib/Guard.php</code></td>
+                <td><code>noul</code> spam/ham</td>
+                <td>Python, browser JS or PHP 8.1+ with <code>intl</code></td>
+                <td>~7 ms PHP, ~0.4 ms Python SMS</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="micro">
+            Published p50 rows use the stage17b int8 bundle and <code>noul</code>, one question,
+            from <code>docs/RESULTS.md</code>. PHP ranges come from <code>docs/SPEC.md</code> and
+            <code>ports/php/README.md</code>. Guard is a 2.1M linear model, not a Decidora head;
+            its numbers are SMS and a 4,000-character email. The Rust port is int8-only and
+            does not implement <code>choice</code>, <code>score</code> or <code>span</code>.
+          </p>
+        </section>
+
+        <section aria-labelledby="php-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">PHP port</p>
+              <h2 id="php-title">Three modes, one source file</h2>
+            </div>
+          </div>
+
+          <table class="model-table">
+            <thead>
+              <tr>
+                <th>mode</th>
+                <th>what runs in C</th>
+                <th>one question</th>
+                <th>four questions, one pass</th>
+                <th>bundle load</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>C kernel + OpenBLAS</td>
+                <td>whole encoder, matmul in OpenBLAS</td>
+                <td>5-11 ms</td>
+                <td>~15-20 ms</td>
+                <td>~28 ms</td>
+              </tr>
+              <tr>
+                <td>PHP + OpenBLAS</td>
+                <td>matmul only</td>
+                <td>0.2-0.31 s</td>
+                <td>-</td>
+                <td>~28 ms</td>
+              </tr>
+              <tr>
+                <td>C kernel without BLAS</td>
+                <td>encoder, scalar matmul</td>
+                <td>0.18-0.34 s</td>
+                <td>-</td>
+                <td>~28 ms</td>
+              </tr>
+              <tr>
+                <td>Pure PHP - this demo</td>
+                <td>nothing</td>
+                <td>0.44-0.76 s</td>
+                <td>1.21 s</td>
+                <td>~10 ms</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="micro">
+            Mode selection is automatic: <code>Decidora::load</code> finds OpenBLAS and a compiled
+            kernel when they exist. This deployment forces the last row with
+            <code>DECIDORA_BLAS=none</code> and <code>DECIDORA_KERNEL=none</code>.
+            <code>span_joint</code> always takes the pure-PHP path in the PHP port.
+          </p>
+        </section>
+
+        <section aria-labelledby="local-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Measured here</p>
+              <h2 id="local-title">This demo's backend</h2>
+            </div>
+          </div>
+
+          <table class="model-table">
+            <thead>
+              <tr>
+                <th>workload</th>
+                <th>p50</th>
+                <th>min</th>
+                <th>max</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>choice</code>, 8 options</td><td>764 ms</td><td>764 ms</td><td>806 ms</td></tr>
+              <tr><td><code>noul</code></td><td>516 ms</td><td>515 ms</td><td>525 ms</td></tr>
+              <tr><td><code>score</code>, 4 levels</td><td>626 ms</td><td>625 ms</td><td>636 ms</td></tr>
+              <tr><td><code>span</code>, 32-token window</td><td>440 ms</td><td>435 ms</td><td>448 ms</td></tr>
+              <tr><td>all four questions, one state, one pass</td><td>1 215 ms</td><td>1 201 ms</td><td>1 229 ms</td></tr>
+              <tr><td>Guard, Russian spam, 89 chars</td><td>6.9 ms</td><td>-</td><td>-</td></tr>
+              <tr><td>Guard, long payload, 4 842 chars / 6 windows</td><td>16.9 ms</td><td>-</td><td>-</td></tr>
+              <tr><td>demo sample, precomputed cache</td><td>0.4-0.6 ms</td><td>-</td><td>-</td></tr>
+              <tr><td>bundle load</td><td>10.3 ms</td><td>-</td><td>-</td></tr>
+            </tbody>
+          </table>
+
+          <p class="micro">
+            AMD Ryzen 5 7500F, Windows, PHP 8.5.4, JIT <code>1255</code>, 512 MB memory limit,
+            stage18 int8, no C kernel, no BLAS. Three runs per workload, median. Excludes the
+            HTTP round trip; the demo shows server inference time and browser round trip
+            separately. Guard rows are one warm call each, same machine and PHP build.
+            The live VDS has OPcache JIT disabled, so demo samples are served from
+            <code>public/api/precomputed.json</code>; custom text still pays the full first run.
+          </p>
+        </section>
+
+        <section aria-labelledby="conformance-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Correctness</p>
+              <h2 id="conformance-title">Conformance against PyTorch</h2>
+            </div>
+          </div>
+
+          <table class="model-table">
+            <thead>
+              <tr>
+                <th>engine</th>
+                <th>stage18 max gap</th>
+                <th>stage17b max gap</th>
+                <th>coverage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>NumPy</td><td>7.83e-6</td><td>3.3e-6</td><td>all 4 heads</td></tr>
+              <tr><td>PHP</td><td>1.24e-5</td><td>1.5e-5</td><td>all 4 heads, 87 examples</td></tr>
+              <tr><td>JavaScript</td><td>2.70e-6</td><td>3.0e-6</td><td>all 4 heads, 87 examples</td></tr>
+              <tr><td>Rust</td><td>-</td><td>1.2e-7</td><td><code>noul</code> only</td></tr>
+              <tr><td>Guard JS</td><td>35/35 decisions</td><td>-</td><td><code>noul</code> spam/ham</td></tr>
+              <tr><td>Guard PHP</td><td>max p 1.3e-5</td><td>-</td><td>35/35 feature lists, 0 decision flips</td></tr>
+            </tbody>
+          </table>
+
+          <p class="micro">
+            Ports are independent reimplementations; <code>numpy_runtime.py</code> is their
+            reference. Thresholds are <code>1e-4</code>. Re-run conformance after changing forward
+            math or the bundle format: <code>scripts/conformance_numpy.py</code>,
+            <code>ports/php/conformance.py</code>, <code>ports/js/conformance.mjs</code>.
+            Guard PHP was checked against the Python golden on 35 multilingual, long and
+            obfuscated texts.
+          </p>
+        </section>
+
+        <section aria-labelledby="why-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Deployment</p>
+              <h2 id="why-title">Why this demo pays for pure PHP</h2>
+            </div>
+          </div>
+
+          <div class="model-grid">
+            <a class="model-card" href="index.html">
+              <h2>Weights stay on the server</h2>
+              <p>
+                The browser never fetches <code>model.bin</code>. It sends a message and receives
+                a typed answer. A client-side demo cannot do that: the weights must be downloaded.
+              </p>
+              <div class="pill-row">
+                <span class="pill">server-side</span>
+                <span class="pill">no static bundle</span>
+              </div>
+            </a>
+
+            <a class="model-card" href="about.html">
+              <h2>No native build</h2>
+              <p>
+                Pure PHP needs only PHP 8.1+ and <code>mbstring</code>. No <code>zig</code>, no
+                <code>kernel.dll</code>, no OpenBLAS, no platform-specific binary.
+              </p>
+              <div class="pill-row">
+                <span class="pill">portable</span>
+                <span class="pill">0.4-0.8 s</span>
+              </div>
+            </a>
+
+            <a class="model-card" href="models.html">
+              <h2>Trade-off is latency</h2>
+              <p>
+                The C kernel is roughly 100× faster. For a public demo with a rate limit, half a
+                second per answer is acceptable; for production traffic, move to the kernel or a
+                Python service.
+              </p>
+              <div class="pill-row">
+                <span class="pill">5.4 ms</span>
+                <span class="pill">vs 0.5 s</span>
+              </div>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>Commercial demo. Not a safety filter.</span>
+        <span>Built by <a href="https://globus.studio" rel="noopener">GLOBUS.studio</a> · <a href="https://leonidov.dev" rel="noopener">Leonidov Yevhen</a></span>
+        <span>Sales: <a href="mailto:sales@globus.studio">sales@globus.studio</a></span>
+        <span>stage18 · 7 runtimes · pure-PHP deployment</span>
+      </footer>
+    </div>
+  </body>
+</html>

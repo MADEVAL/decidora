@@ -1,0 +1,145 @@
+[
+  {
+    "id": "phishing",
+    "state": "URGENT: Your parcel is held at customs. Pay the $2.99 fee at http://parcel-fee.example/pay within 12 hours or it will be returned.",
+    "question": {
+      "type": "noul",
+      "text": "This message is spam.",
+      "options": []
+    }
+  },
+  {
+    "id": "newsletter",
+    "state": "Weekly design digest: new components, accessibility notes, and two case studies from the product team.",
+    "question": {
+      "type": "noul",
+      "text": "This message is spam.",
+      "options": []
+    }
+  },
+  {
+    "id": "order-update",
+    "state": "Order #A-1042 has shipped. Estimated delivery: Tuesday. Track your parcel at https://carrier.example/track/A-1042. No action is required.",
+    "question": {
+      "type": "noul",
+      "text": "This message is spam.",
+      "options": []
+    }
+  },
+  {
+    "id": "otp",
+    "state": "Your verification code is 482913. It expires in 10 minutes. Never share this code with anyone.",
+    "question": {
+      "type": "noul",
+      "text": "This message is spam.",
+      "options": []
+    }
+  },
+  {
+    "id": "jobscam",
+    "state": "Work from home. Earn $5,000 per week with no experience. Send your bank details and a copy of your ID to start today.",
+    "question": {
+      "type": "noul",
+      "text": "This message is spam.",
+      "options": []
+    }
+  },
+  {
+    "id": "meeting",
+    "state": "Meet Priya at 6pm at the Grand Hotel to pay $75 for the deposit.",
+    "question": {
+      "type": "choice",
+      "text": "Which app should handle this?",
+      "options": [
+        "calendar",
+        "reminders",
+        "messages",
+        "notes",
+        "restaurants",
+        "payments",
+        "search",
+        "weather"
+      ]
+    }
+  },
+  {
+    "id": "support",
+    "state": "I was charged twice for order #A-1042. Please refund the duplicate payment and confirm the cancellation.",
+    "question": {
+      "type": "choice",
+      "text": "Which team should handle this?",
+      "options": [
+        "billing",
+        "shipping",
+        "technical",
+        "account",
+        "sales"
+      ]
+    }
+  },
+  {
+    "id": "invoice",
+    "state": "Hi, your invoice for March is attached. Please review it by Friday.",
+    "question": {
+      "type": "score",
+      "text": "How urgent is this message?",
+      "options": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    }
+  },
+  {
+    "id": "sentiment",
+    "state": "Absolutely fantastic, thank you! The team did a great job and the service was quick.",
+    "question": {
+      "type": "score",
+      "text": "What is the sentiment?",
+      "options": [
+        "very negative",
+        "negative",
+        "neutral",
+        "positive",
+        "very positive"
+      ]
+    }
+  },
+  {
+    "id": "time",
+    "state": "Let's meet at 3:45pm in the lobby.",
+    "question": {
+      "type": "span",
+      "text": "Extract the time.",
+      "options": []
+    }
+  },
+  {
+    "id": "amount",
+    "state": "Pay $150 for the deposit.",
+    "question": {
+      "type": "span",
+      "text": "Extract the amount.",
+      "options": []
+    }
+  },
+  {
+    "id": "date",
+    "state": "The meeting is on March 14.",
+    "question": {
+      "type": "span",
+      "text": "Extract the date.",
+      "options": []
+    }
+  },
+  {
+    "id": "room",
+    "state": "The meeting is in room 4B.",
+    "question": {
+      "type": "span",
+      "text": "Extract the room.",
+      "options": []
+    }
+  }
+]

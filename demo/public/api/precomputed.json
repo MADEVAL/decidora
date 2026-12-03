@@ -1,0 +1,401 @@
+{
+    "format": "decidora-demo-cache",
+    "version": 1,
+    "model_bytes": 14614692,
+    "generated_by": "demo/tools/build_precomputed.php",
+    "entries": [
+        {
+            "id": "phishing",
+            "state": "URGENT: Your parcel is held at customs. Pay the $2.99 fee at http://parcel-fee.example/pay within 12 hours or it will be returned.",
+            "question": {
+                "type": "noul",
+                "text": "This message is spam.",
+                "options": []
+            },
+            "answer": {
+                "type": "noul",
+                "p": 0.9995452178841729
+            },
+            "answers": [
+                {
+                    "type": "noul",
+                    "p": 0.9995452178841729
+                }
+            ]
+        },
+        {
+            "id": "newsletter",
+            "state": "Weekly design digest: new components, accessibility notes, and two case studies from the product team.",
+            "question": {
+                "type": "noul",
+                "text": "This message is spam.",
+                "options": []
+            },
+            "answer": {
+                "type": "noul",
+                "p": 0.0004801147700686962
+            },
+            "answers": [
+                {
+                    "type": "noul",
+                    "p": 0.0004801147700686962
+                }
+            ]
+        },
+        {
+            "id": "order-update",
+            "state": "Order #A-1042 has shipped. Estimated delivery: Tuesday. Track your parcel at https://carrier.example/track/A-1042. No action is required.",
+            "question": {
+                "type": "noul",
+                "text": "This message is spam.",
+                "options": []
+            },
+            "answer": {
+                "type": "noul",
+                "p": 0.0005212089160204546
+            },
+            "answers": [
+                {
+                    "type": "noul",
+                    "p": 0.0005212089160204546
+                }
+            ]
+        },
+        {
+            "id": "otp",
+            "state": "Your verification code is 482913. It expires in 10 minutes. Never share this code with anyone.",
+            "question": {
+                "type": "noul",
+                "text": "This message is spam.",
+                "options": []
+            },
+            "answer": {
+                "type": "noul",
+                "p": 0.0003911269864715717
+            },
+            "answers": [
+                {
+                    "type": "noul",
+                    "p": 0.0003911269864715717
+                }
+            ]
+        },
+        {
+            "id": "jobscam",
+            "state": "Work from home. Earn $5,000 per week with no experience. Send your bank details and a copy of your ID to start today.",
+            "question": {
+                "type": "noul",
+                "text": "This message is spam.",
+                "options": []
+            },
+            "answer": {
+                "type": "noul",
+                "p": 0.9992489789301147
+            },
+            "answers": [
+                {
+                    "type": "noul",
+                    "p": 0.9992489789301147
+                }
+            ]
+        },
+        {
+            "id": "meeting",
+            "state": "Meet Priya at 6pm at the Grand Hotel to pay $75 for the deposit.",
+            "question": {
+                "type": "choice",
+                "text": "Which app should handle this?",
+                "options": [
+                    "calendar",
+                    "reminders",
+                    "messages",
+                    "notes",
+                    "restaurants",
+                    "payments",
+                    "search",
+                    "weather"
+                ]
+            },
+            "answer": {
+                "type": "choice",
+                "probabilities": [
+                    2.6188395891010035e-5,
+                    2.728622657073504e-7,
+                    1.6523126693330192e-6,
+                    4.598977365294473e-6,
+                    1.6204349973861587e-5,
+                    0.9999471444589197,
+                    3.5612241547892323e-6,
+                    3.774187604050576e-7
+                ],
+                "pick": 5,
+                "confidence": 0.9996918473713834
+            },
+            "answers": [
+                {
+                    "type": "choice",
+                    "probabilities": [
+                        2.6188395891010035e-5,
+                        2.728622657073504e-7,
+                        1.6523126693330192e-6,
+                        4.598977365294473e-6,
+                        1.6204349973861587e-5,
+                        0.9999471444589197,
+                        3.5612241547892323e-6,
+                        3.774187604050576e-7
+                    ],
+                    "pick": 5,
+                    "confidence": 0.9996918473713834
+                }
+            ]
+        },
+        {
+            "id": "support",
+            "state": "I was charged twice for order #A-1042. Please refund the duplicate payment and confirm the cancellation.",
+            "question": {
+                "type": "choice",
+                "text": "Which team should handle this?",
+                "options": [
+                    "billing",
+                    "shipping",
+                    "technical",
+                    "account",
+                    "sales"
+                ]
+            },
+            "answer": {
+                "type": "choice",
+                "probabilities": [
+                    0.3244660000500566,
+                    0.6701992466396579,
+                    0.0021657156716981298,
+                    0.0013065337753522263,
+                    0.0018625038632350975
+                ],
+                "pick": 1,
+                "confidence": 0.5855192127059143
+            },
+            "answers": [
+                {
+                    "type": "choice",
+                    "probabilities": [
+                        0.3244660000500566,
+                        0.6701992466396579,
+                        0.0021657156716981298,
+                        0.0013065337753522263,
+                        0.0018625038632350975
+                    ],
+                    "pick": 1,
+                    "confidence": 0.5855192127059143
+                }
+            ]
+        },
+        {
+            "id": "invoice",
+            "state": "Hi, your invoice for March is attached. Please review it by Friday.",
+            "question": {
+                "type": "score",
+                "text": "How urgent is this message?",
+                "options": [
+                    "low",
+                    "medium",
+                    "high",
+                    "critical"
+                ]
+            },
+            "answer": {
+                "type": "score",
+                "probabilities": [
+                    0.015628867032879537,
+                    0.9676367051184797,
+                    0.004766845443401269,
+                    0.011967582405239529
+                ],
+                "pick": 1,
+                "confidence": 0.8735653119500884,
+                "score": 0.3376910477403336
+            },
+            "answers": [
+                {
+                    "type": "score",
+                    "probabilities": [
+                        0.015628867032879537,
+                        0.9676367051184797,
+                        0.004766845443401269,
+                        0.011967582405239529
+                    ],
+                    "pick": 1,
+                    "confidence": 0.8735653119500884,
+                    "score": 0.3376910477403336
+                }
+            ]
+        },
+        {
+            "id": "sentiment",
+            "state": "Absolutely fantastic, thank you! The team did a great job and the service was quick.",
+            "question": {
+                "type": "score",
+                "text": "What is the sentiment?",
+                "options": [
+                    "very negative",
+                    "negative",
+                    "neutral",
+                    "positive",
+                    "very positive"
+                ]
+            },
+            "answer": {
+                "type": "score",
+                "probabilities": [
+                    1.3421080041909607e-6,
+                    1.0347552161493258e-6,
+                    6.660099352495988e-6,
+                    0.0007665107844546172,
+                    0.9992244522529725
+                ],
+                "pick": 4,
+                "confidence": 0.9960323243531316,
+                "score": 0.9998029240797938
+            },
+            "answers": [
+                {
+                    "type": "score",
+                    "probabilities": [
+                        1.3421080041909607e-6,
+                        1.0347552161493258e-6,
+                        6.660099352495988e-6,
+                        0.0007665107844546172,
+                        0.9992244522529725
+                    ],
+                    "pick": 4,
+                    "confidence": 0.9960323243531316,
+                    "score": 0.9998029240797938
+                }
+            ]
+        },
+        {
+            "id": "time",
+            "state": "Let's meet at 3:45pm in the lobby.",
+            "question": {
+                "type": "span",
+                "text": "Extract the time.",
+                "options": []
+            },
+            "answer": {
+                "type": "span",
+                "tok": [
+                    5,
+                    8
+                ],
+                "text": "3 : 45pm",
+                "p_present": 0.9999067387482647,
+                "p_span": 0.9953906804481476
+            },
+            "answers": [
+                {
+                    "type": "span",
+                    "tok": [
+                        5,
+                        8
+                    ],
+                    "text": "3 : 45pm",
+                    "p_present": 0.9999067387482647,
+                    "p_span": 0.9953906804481476
+                }
+            ]
+        },
+        {
+            "id": "amount",
+            "state": "Pay $150 for the deposit.",
+            "question": {
+                "type": "span",
+                "text": "Extract the amount.",
+                "options": []
+            },
+            "answer": {
+                "type": "span",
+                "tok": [
+                    1,
+                    2
+                ],
+                "text": "$ 150",
+                "p_present": 0.9983587341019243,
+                "p_span": 0.9894212229953128
+            },
+            "answers": [
+                {
+                    "type": "span",
+                    "tok": [
+                        1,
+                        2
+                    ],
+                    "text": "$ 150",
+                    "p_present": 0.9983587341019243,
+                    "p_span": 0.9894212229953128
+                }
+            ]
+        },
+        {
+            "id": "date",
+            "state": "The meeting is on March 14.",
+            "question": {
+                "type": "span",
+                "text": "Extract the date.",
+                "options": []
+            },
+            "answer": {
+                "type": "span",
+                "tok": [
+                    4,
+                    5
+                ],
+                "text": "march 14",
+                "p_present": 0.9990898854248085,
+                "p_span": 0.9115438403436334
+            },
+            "answers": [
+                {
+                    "type": "span",
+                    "tok": [
+                        4,
+                        5
+                    ],
+                    "text": "march 14",
+                    "p_present": 0.9990898854248085,
+                    "p_span": 0.9115438403436334
+                }
+            ]
+        },
+        {
+            "id": "room",
+            "state": "The meeting is in room 4B.",
+            "question": {
+                "type": "span",
+                "text": "Extract the room.",
+                "options": []
+            },
+            "answer": {
+                "type": "span",
+                "tok": [
+                    4,
+                    6
+                ],
+                "text": "room 4b",
+                "p_present": 0.9972215113838097,
+                "p_span": 0.581949980081869
+            },
+            "answers": [
+                {
+                    "type": "span",
+                    "tok": [
+                        4,
+                        6
+                    ],
+                    "text": "room 4b",
+                    "p_present": 0.9972215113838097,
+                    "p_span": 0.581949980081869
+                }
+            ]
+        }
+    ]
+}
